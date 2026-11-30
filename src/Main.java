@@ -1,3 +1,4 @@
+import com.formdev.flatlaf.intellijthemes.FlatDarkFlatIJTheme;
 import models.*;
 import views.components.TransactionPanel;
 
@@ -33,9 +34,12 @@ public class Main {
 
         JFrame window = new JFrame("Banking app");
 
+        JPanel pane = new JPanel(new BorderLayout());
+        pane.add(transactionPanel);
+
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 //        window.setPreferredSize(new Dimension(800, 600));
-        window.add(transactionPanel);
+        window.add(pane);
         window.pack();
         window.setLocationRelativeTo(null);
 //        window.setUndecorated(true);
@@ -48,20 +52,24 @@ public class Main {
     public static void main(String[] args) {
 
         // https://docs.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html#available
-        try {
-            UIManager.setLookAndFeel(
-                    "javax.swing.plaf.nimbus.NimbusLookAndFeel"
-            );
+//        try {
+//            UIManager.setLookAndFeel(
+//                    "javax.swing.plaf.nimbus.NimbusLookAndFeel"
+//            );
+//
+//        } catch (UnsupportedLookAndFeelException e) {
+//            e.printStackTrace();
+//        } catch (ClassNotFoundException e) {
+//            e.printStackTrace();
+//        } catch (InstantiationException e) {
+//            e.printStackTrace();
+//        } catch (IllegalAccessException e) {
+//            e.printStackTrace();
+//        }
 
-        } catch (UnsupportedLookAndFeelException e) {
-            e.printStackTrace();
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        } catch (InstantiationException e) {
-            e.printStackTrace();
-        } catch (IllegalAccessException e) {
-            e.printStackTrace();
-        }
+        FlatDarkFlatIJTheme.setup();
+        UIManager.put( "Component.focusWidth", 0 );
+        UIManager.put( "Component.innerFocusWidth", 0 );
         SwingUtilities.invokeLater(Main::createUI);
     }
 }
