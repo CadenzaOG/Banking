@@ -1,5 +1,7 @@
 import com.formdev.flatlaf.intellijthemes.FlatDarkFlatIJTheme;
+import controllers.AccountController;
 import models.*;
+import views.AccountView;
 import views.components.TransactionPanel;
 
 import javax.swing.*;
@@ -10,41 +12,31 @@ public class Main {
     private static void createUI() {
 
         Customer customer1 = new Customer("John Smith", 1);
-        Customer customer2 = new Customer("David Wilson", 2);
-
         Account account1 = new CurrentAccount(customer1, 10001, 1500);
-        Account account2 = new OverdraftAccount(customer2, 10002, 500, 200);
+//        account1.deposit(250);
+//        account1.purchase(24.99, "Amazon");
+//        account1.withdraw(100);
+//        account1.purchase(45.50, "Tesco");
+//        account1.deposit(1200);
+//        account1.purchase(12.99, "Steam");
+//        account1.withdraw(50);
 
-
-        account1.deposit(250);
-        account1.purchase(24.99, "Amazon");
-        account1.withdraw(100);
-        account1.purchase(45.50, "Tesco");
-        account1.deposit(1200);
-        account1.purchase(12.99, "Steam");
-        account1.withdraw(50);
-
-        account1.getTransactions().add(
-                Transaction.transfer(account1, 150, account1, account2)
-        );
-
-        TransactionPanel transactionPanel = new TransactionPanel();
-        transactionPanel.setTransactions(account1.getTransactions());
-
+        AccountController ac = new AccountController(account1);
+        AccountView accountView = ac.getView();
 
         JFrame window = new JFrame("Banking app");
 
         JPanel pane = new JPanel(new BorderLayout());
-        pane.add(transactionPanel);
+        pane.add(accountView);
 
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-//        window.setPreferredSize(new Dimension(800, 600));
+        window.setPreferredSize(new Dimension(800, 600));
         window.add(pane);
         window.pack();
         window.setLocationRelativeTo(null);
 //        window.setUndecorated(true);
 //        window.getRootPane().setWindowDecorationStyle(JRootPane.COLOR_CHOOSER_DIALOG);
-        window.setResizable(true);
+        window.setResizable(false);
         window.setVisible(true);
 
     }

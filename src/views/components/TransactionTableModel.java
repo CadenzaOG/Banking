@@ -41,7 +41,7 @@ public class TransactionTableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
 
         DecimalFormat df = new DecimalFormat("'£'#.##");
-        Transaction row = transactions.get(rowIndex);
+        Transaction row = transactions.get((transactions.size() - 1) - rowIndex);
         TransactionType type = row.getTransactionType();
         switch (columnIndex) {
             case 0:

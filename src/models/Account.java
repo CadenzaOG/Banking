@@ -1,8 +1,11 @@
 package models;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Account {
+
+    private List<AccountObserver> accountObservers = new ArrayList<>();
 
     private final int accountNumber;
     private ArrayList<Transaction> transactions;
@@ -29,6 +32,7 @@ public abstract class Account {
         if (amount > 0) {
             balance += amount;
             transactions.add(Transaction.deposit(this, amount));
+            notifyObservers();
             return true;
         }
         return false;
@@ -38,6 +42,7 @@ public abstract class Account {
         if (amount <= withdrawLimit && canWithdraw(amount)) {
             balance -= amount;
             transactions.add(Transaction.withdrawal(this, amount));
+            notifyObservers();
             return true;
         }
         return false;
@@ -72,6 +77,10 @@ public abstract class Account {
         this.transactions = transactions;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
     public double getBalance() {
         return balance;
     }
@@ -95,6 +104,20 @@ public abstract class Account {
 
     public void setWithdrawLimit(double withdrawLimit) {
         this.withdrawLimit = withdrawLimit;
+    }
+
+    public void registerObserver(AccountObserver observer) {
+        accountObservers.add(observer);
+    }
+
+    public void removeObserver(AccountObserver observer) {
+
+    }
+
+    public void notifyObservers() {
+        for (AccountObserver o: accountObservers) {
+            o.update();
+        }
     }
 }
 

@@ -34,6 +34,7 @@ public class Transaction {
 
     public static Transaction withdrawal(Account account, double amount) {
 
+        System.out.println("Amount withdrawn: " + amount);
         return new Transaction(
                 TransactionType.WITHDRAWAL,
                 account,
@@ -47,7 +48,7 @@ public class Transaction {
 
     public static Transaction deposit(Account account, double amount) {
         return new Transaction(
-                TransactionType.WITHDRAWAL,
+                TransactionType.DEPOSIT,
                 account,
                 null,
                 null,
