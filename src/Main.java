@@ -10,18 +10,36 @@ import java.awt.*;
 public class Main {
 
     private static void createUI() {
+        Bank bank = new Bank();
+//        Customer customer1 = new Customer("John Smith", 1);
+        int customerNumber = bank.createCustomer("Bob");
+        int customerNumber2 = bank.createCustomer("Alice");
+        Customer customer1 = bank.getCustomer(customerNumber);
+        Customer customer2 = bank.getCustomer(customerNumber2);
+//        Customer customer2 = new Customer("Bob",2);
+//        Account account1 = new CurrentAccount(customer1, 10001, 1500);
+//        Account account2 = new OverdraftAccount(customer2,10002, 0);
 
-        Customer customer1 = new Customer("John Smith", 1);
-        Account account1 = new CurrentAccount(customer1, 10001, 1500);
-//        account1.deposit(250);
-//        account1.purchase(24.99, "Amazon");
-//        account1.withdraw(100);
-//        account1.purchase(45.50, "Tesco");
-//        account1.deposit(1200);
-//        account1.purchase(12.99, "Steam");
-//        account1.withdraw(50);
+        Account account1 = bank.getAccount(
+                bank.createCurrentAccount(customer1, 0)
+        );
 
-        AccountController ac = new AccountController(account1);
+        Account account2 = bank.getAccount(
+                bank.createOverdraftAccount(customer2, 1500.0, 400.0)
+        );
+
+        bank.transfer(customerNumber2, customerNumber, 300);
+
+        account1.deposit(250);
+        account1.purchase(24.99, "Amazon");
+        account1.withdraw(100);
+        account1.purchase(45.50, "Tesco");
+        account1.deposit(1200);
+        account1.purchase(12.99, "Steam");
+        account1.withdraw(50);
+
+
+        AccountController ac = new AccountController(account2);
         AccountView accountView = ac.getView();
 
         JFrame window = new JFrame("Banking app");
@@ -39,6 +57,8 @@ public class Main {
         window.setVisible(true);
 
     }
+
+
 
     public static void main(String[] args) {
 

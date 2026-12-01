@@ -11,6 +11,7 @@ public class Customer {
     public Customer(String name, int customerNumber) {
         this.name = name;
         this.customerNumber = customerNumber;
+        this.accounts = new ArrayList<>();
     }
 
     public String getName() {

@@ -16,23 +16,26 @@ public class Bank {
     }
 
 
-    public void createCurrentAccount(Customer customer,double initialDeposit) {
+    public int createCurrentAccount(Customer customer,double initialDeposit) {
         int accountNumber = nextAccountNumber++;
         Account account = new CurrentAccount(customer,accountNumber,initialDeposit);
         customer.addAccount(account);
         accounts.putIfAbsent(accountNumber,account);
+        return accountNumber;
     }
 
-    public void createOverdraftAccount(Customer customer,double initialDeposit, double overdraftLimit) {
+    public int createOverdraftAccount(Customer customer,double initialDeposit, double overdraftLimit) {
         int accountNumber = nextAccountNumber++;
         Account account = new OverdraftAccount(customer,accountNumber,initialDeposit,overdraftLimit);
         customer.addAccount(account);
         accounts.putIfAbsent(accountNumber,account);
+        return accountNumber;
     }
 
-    public void createCustomer(String name) {
+    public int createCustomer(String name) {
         int customerNumber = nextCustomerNumber++;
         customers.putIfAbsent(customerNumber,new Customer(name,customerNumber));
+        return customerNumber;
     }
 
     public Customer getCustomer(int customerNumber) {

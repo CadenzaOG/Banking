@@ -52,7 +52,7 @@ public class TransactionTableModel extends AbstractTableModel {
                 return switch (type) {
                     case WITHDRAWAL, DEPOSIT -> "--";
                     case TRANSFER ->
-                            row.getTransferredFrom().getAccountNumber() + " --> " + row.getTransferredTo().getAccountNumber();
+                            row.getTransferredFrom().getAccountNumber() + " → " + row.getTransferredTo().getAccountNumber();
                     case PURCHASE -> row.getPurchasedFrom();
                 };
             case 3:

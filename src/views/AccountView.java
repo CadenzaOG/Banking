@@ -12,15 +12,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import java.text.ParseException;
 
 public class AccountView extends JPanel implements ActionListener, AccountObserver {
 
-    private AccountController controller;
-    private Account model;
+    private final AccountController controller;
+    private final Account model;
     private final DecimalFormat df = new DecimalFormat("'£'#.##");
 
     // components
-
     private JButton depositBtn;
     private JButton withdrawBtn;
     private SpinnerNumberModel depositNumberModel;
@@ -130,14 +130,22 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == withdrawBtn) {
+            try {
+                withdrawField.commitEdit();
+            } catch (ParseException ex) {
+                throw new RuntimeException(ex);
+            }
             double amount = withdrawNumberModel.getNumber().doubleValue();
             controller.withdraw(amount);
         }
 
         if (e.getSource() == depositBtn) {
-            System.out.println("Hello");
+            try {
+                depositField.commitEdit();
+            } catch (ParseException ex) {
+                throw new RuntimeException(ex);
+            }
             double amount = depositNumberModel.getNumber().doubleValue();
-            System.out.println("Deposit: " + amount);
             controller.deposit(amount);
         }
 
