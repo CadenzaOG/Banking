@@ -39,7 +39,7 @@ public abstract class Account {
     }
 
     public boolean withdraw(double amount) {
-        if (amount <= withdrawLimit && canWithdraw(amount)) {
+        if (amount <= withdrawLimit && amount > 10 && canWithdraw(amount)) {
             balance -= amount;
             transactions.add(Transaction.withdrawal(this, amount));
             notifyObservers();

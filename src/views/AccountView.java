@@ -72,7 +72,7 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
         add(balanceLabel,c);
 
         JLabel withdrawLabel = new JLabel("Withdraw");
-        withdrawNumberModel = new SpinnerNumberModel(0.0, 0.0, 1000.0, 0.01);
+        withdrawNumberModel = new SpinnerNumberModel(10, 10.0, 1000.0, 0.01);
         withdrawField = new JSpinner(withdrawNumberModel);
         withdrawBtn = new JButton("Withdraw");
         withdrawBtn.addActionListener(this);
@@ -93,7 +93,7 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
         add(withdrawBtn,c);
 
 
-        depositNumberModel = new SpinnerNumberModel(0.0, 0.0, 1000.0, 0.01);
+        depositNumberModel = new SpinnerNumberModel(1 , 1, 1000.0, 0.01);
         JLabel depositLabel = new JLabel("Deposit");
         depositField = new JSpinner(depositNumberModel);
         depositBtn = new JButton("Deposit");
