@@ -6,6 +6,7 @@ import models.AccountObserver;
 import views.components.TransactionPanel;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -37,16 +38,20 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
 
     public void createView() {
 
-
+        setBorder(new EmptyBorder(0,0,0,0));
         setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
+
+        c.weightx = 1.0;
+        c.weighty = 0.0;
+        c.fill = GridBagConstraints.BOTH;
 
         JLabel numberLabel = new JLabel("Account # " + model.getAccountNumber());
         numberLabel.setFont(new Font("Arial", Font.BOLD, 14));
         JLabel nameLabel = new JLabel("Name: " + model.getCustomer().getName());
         nameLabel.setFont(new Font("Arial", Font.BOLD, 14));
 
-        c.insets = new Insets(5,0,5,5);
+        c.insets = new Insets(10,10,0,10);
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
@@ -117,6 +122,7 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
         transactionPanel.setTransactions(model.getTransactions());
 
         add(transactionPanel,c);
+        setPreferredSize(new Dimension(700,600));
         // Add components
     }
 

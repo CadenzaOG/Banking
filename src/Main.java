@@ -30,7 +30,6 @@ public class Main {
         pane.add(accountView);
 
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setPreferredSize(new Dimension(800, 600));
         window.add(pane);
         window.pack();
         window.setLocationRelativeTo(null);
