@@ -1,4 +1,6 @@
 package views.components;
 
-public class TransferPanel {
+import javax.swing.*;
+
+public class TransferPanel extends JPanel {
 }

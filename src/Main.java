@@ -11,14 +11,11 @@ public class Main {
 
     private static void createUI() {
         Bank bank = new Bank();
-//        Customer customer1 = new Customer("John Smith", 1);
+
         int customerNumber = bank.createCustomer("Bob");
         int customerNumber2 = bank.createCustomer("Alice");
         Customer customer1 = bank.getCustomer(customerNumber);
         Customer customer2 = bank.getCustomer(customerNumber2);
-//        Customer customer2 = new Customer("Bob",2);
-//        Account account1 = new CurrentAccount(customer1, 10001, 1500);
-//        Account account2 = new OverdraftAccount(customer2,10002, 0);
 
         Account account1 = bank.getAccount(
                 bank.createCurrentAccount(customer1, 0)
@@ -51,8 +48,6 @@ public class Main {
         window.add(pane);
         window.pack();
         window.setLocationRelativeTo(null);
-//        window.setUndecorated(true);
-//        window.getRootPane().setWindowDecorationStyle(JRootPane.COLOR_CHOOSER_DIALOG);
         window.setResizable(false);
         window.setVisible(true);
 

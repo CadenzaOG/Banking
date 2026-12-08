@@ -38,6 +38,8 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
 
     public void createView() {
 
+        // Temporary view layout -- to be composed of smaller Panels.
+
         setBorder(new EmptyBorder(0,0,0,0));
         setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -91,7 +93,6 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
         c.gridy = 0;
 
         add(withdrawBtn,c);
-
 
         depositNumberModel = new SpinnerNumberModel(1 , 1, 1000.0, 0.01);
         JLabel depositLabel = new JLabel("Deposit");
@@ -148,7 +149,6 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
             double amount = depositNumberModel.getNumber().doubleValue();
             controller.deposit(amount);
         }
-
     }
 
     @Override

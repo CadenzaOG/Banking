@@ -1,4 +1,6 @@
 package views.components;
 
-public class DepositPanel {
+import javax.swing.*;
+
+public class DepositPanel extends JPanel {
 }

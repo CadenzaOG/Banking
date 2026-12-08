@@ -1,4 +1,6 @@
 package views.components;
 
-public class WithdrawPanel {
+import javax.swing.*;
+
+public class WithdrawPanel extends JPanel {
 }
