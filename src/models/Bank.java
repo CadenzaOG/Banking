@@ -15,7 +15,6 @@ public class Bank {
         this.accounts = new HashMap<>();
     }
 
-
     public int createCurrentAccount(Customer customer,double initialDeposit) {
         int accountNumber = nextAccountNumber++;
         Account account = new CurrentAccount(customer,accountNumber,initialDeposit);
@@ -38,19 +37,7 @@ public class Bank {
         return customerNumber;
     }
 
-    public Customer getCustomer(int customerNumber) {
-        return customers.get(customerNumber);
-    }
-
-    public Account getAccount(int accountNumber) {
-        if (accounts.containsKey(accountNumber)) {
-            return accounts.get(accountNumber);
-        }
-        return null;
-    }
-
     public TransferResponse transfer(int from, int to, double amount) {
-
         Account sender = getAccount(from);
         Account recipient = getAccount(to);
         boolean fundsAvailable = sender.canWithdraw(amount);
@@ -70,7 +57,20 @@ public class Bank {
         sender.transfer(sender,recipient,amount);
         recipient.transfer(sender,recipient,amount);
         return TransferResponse.SUCCESS;
-
     }
+
+    public Customer getCustomer(int customerNumber) {
+        return customers.get(customerNumber
+        );
+    }
+
+    public Account getAccount(int accountNumber) {
+        if (accounts.containsKey(accountNumber)) {
+            return accounts.get(accountNumber);
+        }
+        return null;
+    }
+
+
 
 }

@@ -19,8 +19,10 @@ public class Customer {
     }
 
     public void addAccount(Account account) {
-        accounts.add(account);
+        accounts.add(account
+        );
     }
+
     public void setName(String name) {
         this.name = name;
     }

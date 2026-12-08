@@ -11,7 +11,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.text.ParseException;
 
 public class AccountView extends JPanel implements ActionListener, AccountObserver {
@@ -20,7 +19,7 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
     private final Account model;
     private final DecimalFormat df = new DecimalFormat("'£'#.##");
 
-    // components
+    // COMPONENTS
     private JButton depositBtn;
     private JButton withdrawBtn;
     private SpinnerNumberModel depositNumberModel;
@@ -124,7 +123,6 @@ public class AccountView extends JPanel implements ActionListener, AccountObserv
 
         add(transactionPanel,c);
         setPreferredSize(new Dimension(700,600));
-        // Add components
     }
 
 

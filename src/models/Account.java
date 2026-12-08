@@ -3,6 +3,9 @@ package models;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ */
 public abstract class Account {
 
     private List<AccountObserver> accountObservers = new ArrayList<>();
@@ -13,6 +16,9 @@ public abstract class Account {
     private double balance;
     private double withdrawLimit;
 
+    /**
+     *
+     */
     public Account(Customer customer, int accountNumber) {
         this.transactions = new ArrayList<>();
         this.customer = customer;
@@ -21,11 +27,22 @@ public abstract class Account {
         this.accountNumber = accountNumber;
     }
 
+    /**
+     *
+     * @param customer
+     * @param accountNumber
+     * @param initialDeposit
+     */
     public Account(Customer customer, int accountNumber, double initialDeposit) {
         this(customer, accountNumber);
         deposit(initialDeposit);
     }
 
+    /**
+     *
+     * @param amount
+     * @return
+     */
     abstract boolean canWithdraw(double amount);
 
     public boolean deposit(double amount) {
@@ -38,6 +55,11 @@ public abstract class Account {
         return false;
     }
 
+    /**
+     *
+     * @param amount
+     * @return
+     */
     public boolean withdraw(double amount) {
         if (amount <= withdrawLimit && amount > 10 && canWithdraw(amount)) {
             balance -= amount;
@@ -48,6 +70,12 @@ public abstract class Account {
         return false;
     }
 
+    /**
+     *
+     * @param amount
+     * @param purchasedFrom
+     * @return
+     */
     public boolean purchase(double amount, String purchasedFrom) {
         if (canWithdraw(amount)) {
             balance -= amount;
@@ -57,6 +85,12 @@ public abstract class Account {
         return false;
     }
 
+    /**
+     *
+     * @param from
+     * @param to
+     * @param amount
+     */
    void transfer(Account from, Account to, double amount) {
         if (from.equals(this)) {
             balance -= amount;
@@ -68,15 +102,26 @@ public abstract class Account {
    }
 
 
-
+    /**
+     *
+     * @return
+     */
     public ArrayList<Transaction> getTransactions() {
         return transactions;
     }
 
+    /**
+     *
+     * @param transactions
+     */
     public void setTransactions(ArrayList<Transaction> transactions) {
         this.transactions = transactions;
     }
 
+    /**
+     *
+     * @return
+     */
     public Customer getCustomer() {
         return customer;
     }

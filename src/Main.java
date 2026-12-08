@@ -56,23 +56,6 @@ public class Main {
 
 
     public static void main(String[] args) {
-
-        // https://docs.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html#available
-//        try {
-//            UIManager.setLookAndFeel(
-//                    "javax.swing.plaf.nimbus.NimbusLookAndFeel"
-//            );
-//
-//        } catch (UnsupportedLookAndFeelException e) {
-//            e.printStackTrace();
-//        } catch (ClassNotFoundException e) {
-//            e.printStackTrace();
-//        } catch (InstantiationException e) {
-//            e.printStackTrace();
-//        } catch (IllegalAccessException e) {
-//            e.printStackTrace();
-//        }
-
         FlatDarkFlatIJTheme.setup();
         UIManager.put( "Component.focusWidth", 0 );
         UIManager.put( "Component.innerFocusWidth", 0 );
